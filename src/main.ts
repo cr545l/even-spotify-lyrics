@@ -45,7 +45,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <li>PC 브라우저에서 <code>https://developer.spotify.com/dashboard</code>를 열고 <b>Create app</b>으로 앱을 만듭니다. 사용할 API는 <b>Web API</b>를 선택합니다.</li>
         <li>앱 설정의 <b>Redirect URIs</b>에 <code>http://127.0.0.1:8765/callback</code>을 추가하고 저장합니다.</li>
         <li>앱 설정에서 <b>Client ID</b>와 <b>Client secret</b>을 확인합니다.</li>
-        <li>PC의 이 프로젝트 폴더에서 <code>npm run spotify-auth -- &lt;Client ID&gt; &lt;Client secret&gt;</code>을 실행합니다. 터미널에 표시되는 <code>https://accounts.spotify.com/authorize?…</code> 주소를 PC 브라우저로 열어 로그인하면 터미널에 <b>Refresh Token</b>이 출력됩니다.</li>
+        <li>Refresh Token을 받는 스크립트는 이 앱의 프로젝트에 들어 있습니다. PC에 Node.js(18 이상)를 설치하고, <code>https://github.com/cr545l/even-spotify-lyrics</code>에서 프로젝트를 받습니다. <b>Code → Download ZIP</b>으로 받아 압축을 풀거나 <code>git clone</code>으로 받습니다.</li>
+        <li>받은 폴더에서 터미널을 열고 <code>npm run spotify-auth -- &lt;Client ID&gt; &lt;Client secret&gt;</code>을 실행합니다. 따로 설치할 것은 없습니다. 터미널에 표시되는 <code>https://accounts.spotify.com/authorize?…</code> 주소를 PC 브라우저로 열어 로그인하면 터미널에 <b>Refresh Token</b>이 출력됩니다.</li>
         <li>아래 세 칸에 Client ID, Client secret, Refresh Token을 입력합니다. 입력하면 바로 저장됩니다.</li>
       </ol>
       <p class="hint">2026년 2월부터 Spotify 개발자 앱(Development Mode)은 앱을 만든 계정이 Spotify Premium을 구독 중일 때만 동작합니다. Refresh Token은 계정의 재생을 제어할 수 있으니 공유하지 마세요.</p>
