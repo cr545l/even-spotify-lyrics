@@ -1,9 +1,6 @@
 # Spotify Lyrics
 
-Spotify에서 재생 중인 곡과 실시간 가사를 Even G2 안경에 띄우는 독립 Even Hub 앱입니다. `../eveng2-hecaton`의 음악 기능 중 Spotify 연동 부분을 떼어 냈습니다. 그 기능은 [DisplayPlus Music](https://github.com/Oliemanq/DisplayPlusMusic)(ISC, `THIRD_PARTY_NOTICES.md`)에서 옮겨 온 것입니다.
-
-- 재생 정보와 재생 제어: Spotify Web API
-- 가사: [lrclib.net](https://lrclib.net). Spotify 앱에 보이는 Musixmatch 가사는 공개 API가 없어 사용하지 않습니다.
+Spotify에서 재생 중인 곡과 실시간 가사를 Even G2 안경에 띄우는 독립 Even Hub 앱입니다.
 
 ## 준비
 
@@ -56,32 +53,6 @@ Spotify는 http 리디렉션을 루프백 주소에만 허용하므로, 안경 �
 
 닫혔거나 다른 화면 뒤에 있는 안경 페이지는 안경 입력, `FOREGROUND_ENTER_EVENT`, `G2 다시 연결`로만 다시 표시합니다. 앱이 스스로 다시 뜨지 않게 하기 위해서입니다.
 
-## Even Hub 심사 대비
-
-`even-minitimer`, `even-conversation-assist`의 수정 이력에서 확인된 항목을 처음부터 반영했습니다. 자세한 규칙은 `AGENTS.md`에 있습니다.
-
-| 항목 | 이 앱 |
-| --- | --- |
-| 루트 페이지 두 번 탭 → 시스템 종료 확인(`shutDownPageContainer(1)`) | 플레이어가 유일한 페이지이며 두 번 탭은 항상 종료 확인(`shared/gestures.mjs`) |
-| 종료·시스템 이벤트 시 리소스 정리 | `dispose()`에서 폴링·타이머·구독 해제. 종료 후 페이지 재생성 없음 |
-| 텍스트 컨테이너 8개, 전체 12개, 입력 컨테이너 1개 | 텍스트 8개, 입력 1개(`shared/layout.mjs`). 테스트로 고정 |
-| 네트워크 whitelist는 실제 사용하는 출처만 | `accounts.spotify.com`, `api.spotify.com`, `lrclib.net`. 코드의 `fetch` 출처와 일치하는지 테스트로 확인 |
-| 앱 이름 | `Spotify Lyrics`(사용자 결정). Spotify Developer Policy에는 "Spot"으로 시작하거나 Spotify와 혼동되는 이름을 금하는 조항이 있어, Spotify 쪽에서 문제를 제기할 수 있습니다 |
-
-## 개발
-
-Node.js 22 이상에서:
-
-```powershell
-npm ci
-npm test
-npm run dev          # http://localhost:5177
-npm run simulator    # 다른 터미널에서 Even Hub 시뮬레이터 실행
-npm run pack         # even-spotify-lyrics.ehpk 생성, app.json 버전 마지막 자리 +1
-```
-
-Hecaton의 **Build and Run**은 빌드 후 포트 5173에서 개발 서버와 시뮬레이터를, **Build and G2**는 포트 5174에서 실제 기기용 서버와 QR을 실행합니다(다른 G2 앱과 같은 런처). **Pack**은 `npm run pack`을 실행하고 `even-spotify-lyrics.ehpk`를 확인합니다.
-
 ## 검증
 
 `npm test`(18개):
@@ -103,19 +74,3 @@ Hecaton의 **Build and Run**은 빌드 후 포트 5173에서 개발 서버와 �
 3. 종료 후 `SYSTEM_EXIT_EVENT`가 오는지, 앱이 다시 뜨지 않는지.
 4. 다른 화면으로 갔다 돌아올 때 `FOREGROUND_EXIT_EVENT`/`FOREGROUND_ENTER_EVENT`로 멈췄다가 다시 갱신되는지.
 5. 휴대폰 화면이 꺼진 상태에서 가사 줄 갱신 간격.
-
-## 파일
-
-| 파일 | 내용 |
-| --- | --- |
-| `src/main.ts` | 휴대폰 화면, 안경 렌더링·입력, 수명주기(종료·백그라운드·재연결) |
-| `src/spotify.ts` | Spotify 토큰 갱신, 재생 정보 폴링·백오프, 재생 제어, lrclib 가사 조회 |
-| `src/boot.ts`, `src/storage.ts` | Even 앱 저장소 복원·미러링 |
-| `shared/player.mjs` | 진행 보간, 시간·막대 형식, 안경 화면 문구 |
-| `shared/lyrics.mjs` | LRC 파싱, 가사 창, 검색 제목·결과 선택 |
-| `shared/lyrics-cache.mjs` | 곡별 가사 보관(localStorage), 상한과 최근 사용 순 정리 |
-| `shared/layout.mjs` | 안경 컨테이너 배치와 SDK 제한 |
-| `shared/gestures.mjs` | 안경 입력 → 동작(두 번 탭 = 종료 확인) |
-| `shared/display.mjs` | G2 글꼴 폭 기준 줄바꿈·자르기 |
-| `scripts/spotify-auth.mjs` | PC에서 Refresh Token 받기 |
-| `scripts/bump-build.mjs` | 패킹 때 `app.json` 버전 올리기 |
