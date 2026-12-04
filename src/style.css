@@ -1,0 +1,72 @@
+/* Light style matching the Even app: grey page, white rounded cards without borders, section titles as small labels
+   above their card, black text and controls, grey help text. Taken from eveng2-hecaton and even-minitimer. */
+:root{
+  --page:#eeeeee; --card:#ffffff; --text:#111111; --muted:#7a7a7a; --line:#ececec; --field:#f4f4f4;
+  --control:#111111; --on-control:#ffffff; --soft:#f2f2f2; --error:#d93025;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Roboto,"Segoe UI",sans-serif;
+  color:var(--text);background:var(--page);font-synthesis:none;color-scheme:light;-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+p{color:var(--muted);line-height:1.6;margin:12px 0;font-size:14px}
+
+/* Cards; the h2 sits above the card like the app's section labels. */
+section{position:relative;background:var(--card);border-radius:12px;padding:20px;margin:16px 0}
+section:has(>h2){margin-top:44px}
+section>h2{position:absolute;top:-30px;left:4px;margin:0;font-size:14px;font-weight:500;color:#555}
+/* The h2 is lifted out of the card, so whatever follows it starts the card. */
+section>h2+*,section>h2+form>:first-child{margin-top:0}
+
+label{display:block;font-size:15px;margin:18px 0 8px;color:var(--text)}
+label:first-child,form>label:first-child{margin-top:0}
+label span{color:var(--muted);font-size:13px}
+input{display:block;width:100%;background:var(--field);color:var(--text);border:1px solid transparent;border-radius:10px;padding:12px;font-family:inherit;font-size:15px;line-height:1.5;appearance:none}
+input:focus{outline:none;border-color:#111;background:var(--card)}
+
+button{border:0;font-family:inherit;cursor:pointer;color:var(--text)}
+/* Actions are full-width white cards with centred text, outside the settings cards; destructive ones are red. */
+.action{display:block;width:100%;margin:12px 0 0;padding:18px 20px;background:var(--card);border-radius:12px;font-size:16px;font-weight:400;text-align:center}
+section+.action{margin-top:16px}
+.action.danger{color:#e5483d}
+button:active{opacity:.8}
+button:focus-visible{outline:2px solid var(--control);outline-offset:2px}
+button:disabled{color:#b5b5b5;cursor:not-allowed}
+
+.hint{font-size:13px;color:var(--muted)}
+#error{color:var(--error)}
+[hidden]{display:none!important}
+/* Status lines stay out of the layout until they have something to say. */
+p:empty{display:none}
+
+/* Now playing card on the home page, following the same position and lyric line as the glasses. */
+.hero{text-align:center;padding:24px 20px 20px;margin-top:8px}
+.hero p{margin:0}
+.hero-status{font-size:14px}
+.hero-title{margin-top:8px!important;font-size:22px;font-weight:600;color:var(--text);overflow-wrap:anywhere}
+.hero-artist{font-size:15px;color:#444}
+.hero-time{margin-top:6px!important;font-size:13px;font-variant-numeric:tabular-nums}
+.hero-lyric{margin-top:14px!important;padding:12px;border-radius:10px;background:var(--soft);font-size:16px;color:var(--text);overflow-wrap:anywhere}
+
+.steps{list-style:decimal;padding-left:20px;margin:0 0 12px;color:#444;line-height:1.6;font-size:14px}
+.steps li{margin-bottom:6px;overflow-wrap:anywhere}
+code{font:12px ui-monospace,Menlo,monospace;background:var(--soft);border-radius:4px;padding:1px 4px;color:var(--text)}
+
+/* Category list (home) and page header with a back button, as in the Even app's settings. */
+.group{font-size:14px;color:#555;margin:24px 4px 8px}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:20px;background:none;color:var(--text);border-radius:0;font-size:16px;font-weight:400;text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+.row>span:first-child{flex:none}
+.row .value{flex:1;min-width:0;text-align:right;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row::after{content:"";flex:none;width:8px;height:8px;border-top:1.5px solid #111;border-right:1.5px solid #111;transform:rotate(45deg);margin-right:4px}
+.bar{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin-bottom:8px}
+.bar h1{font-size:18px;font-weight:500;margin:0}
+.back{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;background:none;font-size:0}
+.back::before{content:"";position:absolute;left:18px;top:15px;width:13px;height:13px;border-bottom:2px solid #111;border-left:2px solid #111;transform:rotate(45deg)}
+
+/* Gesture guide: label column and description. */
+.guide-row{display:flex;gap:12px;padding:14px 20px;font-size:14px;line-height:1.5}
+.guide-row+.guide-row{border-top:1px solid var(--line)}
+.guide-row>span:first-child{flex:none;width:84px;font-weight:500}
+.guide-row>span:last-child{color:#444}

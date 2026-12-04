@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.local/
+*.ehpk
+.env*
+/*png
+/.hecaton/.data/*
+/.hecaton/palette_usage.json
+/.hecaton/logs/*
